@@ -1,0 +1,26 @@
+<div class="video-container" (click)="onScreenTouch()" (touchstart)="onScreenTouch()">
+  <h2 [class.hidden]="!showControls && callState === 'IN_CALL'">Video Call</h2>
+
+  <video #localVideo autoplay muted playsinline aria-label="Your video" [class.hidden]="!showControls && callState === 'IN_CALL'"></video>
+  <video #remoteVideo autoplay playsinline aria-label="Remote participant video"></video>
+
+<div *ngIf="callState === 'IDLE'" class="controls-container">
+  <button (click)="startCall()" aria-label="Start call">📞 Start Call</button>
+</div>
+
+<div *ngIf="callState === 'CALLING'" class="controls-container">
+  <p role="status">Calling...</p>
+  <button (click)="hangUp()" aria-label="Cancel call">❌ Cancel</button>
+</div>
+
+<div *ngIf="callState === 'RINGING'" class="controls-container">
+  <p role="status">Incoming Call...</p>
+  <button (click)="acceptCall()" aria-label="Accept call">✅ Accept</button>
+  <button (click)="rejectCall()" aria-label="Reject call">❌ Reject</button>
+</div>
+
+<div *ngIf="callState === 'IN_CALL'" class="controls-container" [class.hidden]="!showControls">
+  <button (click)="switchToAudio()" aria-label="Switch to audio only">🎧 Audio Only</button>
+  <button (click)="hangUp()" aria-label="Hang up call">📞 Hang Up</button>
+</div>
+</div>

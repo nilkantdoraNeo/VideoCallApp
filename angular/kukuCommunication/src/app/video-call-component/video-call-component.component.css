@@ -1,0 +1,319 @@
+/* ===== CSS Variables / Design Tokens ===== */
+:host {
+  --primary-color: #25D366;
+  --primary-dark: #1DA851;
+  --danger-color: #DC3545;
+  --danger-dark: #C82333;
+  --success-color: #28A745;
+  --success-dark: #218838;
+  --bg-dark: #0A0A0A;
+  --bg-overlay: rgba(0, 0, 0, 0.85);
+  --text-light: #FFFFFF;
+  --text-muted: #B3B3B3;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --button-height: 56px;
+  --button-min-width: 120px;
+}
+
+/* ===== Container ===== */
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-dark);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ===== Header ===== */
+h2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--spacing-md) var(--spacing-md);
+  background: linear-gradient(180deg, var(--bg-overlay) 0%, transparent 100%);
+  color: var(--text-light);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  text-align: center;
+  z-index: 10;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+h2.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===== Video Elements ===== */
+video {
+  display: block;
+  background: #000;
+  object-fit: cover;
+}
+
+/* Remote Video - Full Screen */
+video[autoplay]:not([muted]) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Local Video - Picture in Picture */
+video[muted] {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-md);
+  width: 100px;
+  height: 140px;
+  border-radius: var(--border-radius-sm);
+  border: 2px solid var(--text-light);
+  box-shadow: var(--shadow-lg);
+  z-index: 15;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+video[muted].hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===== Button Containers ===== */
+.controls-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+  background: linear-gradient(0deg, var(--bg-overlay) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  z-index: 20;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.controls-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+/* ===== Status Text ===== */
+p {
+  margin: 0 0 var(--spacing-sm) 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  color: var(--text-light);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ===== Buttons Base Styles ===== */
+button {
+  min-width: var(--button-min-width);
+  height: var(--button-height);
+  padding: 0 var(--spacing-lg);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  text-transform: capitalize;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ===== Primary Button (Call, Accept) ===== */
+button:first-of-type {
+  background: var(--primary-color);
+  color: var(--text-light);
+}
+
+button:first-of-type:hover {
+  background: var(--primary-dark);
+}
+
+button:first-of-type:active {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Danger Button (Hang Up, Cancel, Reject) ===== */
+button:last-of-type,
+button:only-of-type {
+  background: var(--danger-color);
+  color: var(--text-light);
+}
+
+button:last-of-type:hover,
+button:only-of-type:hover {
+  background: var(--danger-dark);
+}
+
+button:last-of-type:active,
+button:only-of-type:active {
+  background: var(--danger-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Special Styling for RINGING State (Two Buttons) ===== */
+.controls-container:has(button:nth-of-type(2)) {
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.controls-container:has(button:nth-of-type(2)) button {
+  flex: 1;
+  max-width: 160px;
+}
+
+/* ===== Special Styling for IN_CALL State ===== */
+.controls-container:has(button:first-of-type:not(:only-of-type)) button:first-of-type {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: var(--text-light);
+}
+
+.controls-container:has(button:first-of-type:not(:only-of-type)) button:first-of-type:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Responsive Design ===== */
+@media (min-width: 768px) {
+  video[muted] {
+    width: 160px;
+    height: 220px;
+    top: var(--spacing-xl);
+    right: var(--spacing-lg);
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+    padding: var(--spacing-lg) var(--spacing-lg);
+  }
+
+  button {
+    min-width: 140px;
+    height: 60px;
+    font-size: var(--font-size-lg);
+  }
+
+  .controls-container {
+    padding: var(--spacing-xl) var(--spacing-lg) calc(var(--spacing-xl) * 1.5);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  h2 {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-base);
+  }
+
+  video[muted] {
+    width: 80px;
+    height: 120px;
+    top: var(--spacing-md);
+    right: var(--spacing-sm);
+  }
+
+  .controls-container {
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .controls-container button {
+    min-width: 100px;
+    height: 48px;
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Loading State ===== */
+video:empty::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--text-light);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
